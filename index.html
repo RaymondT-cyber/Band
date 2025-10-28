@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pride of Casa Grande - Marching Band Excellence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #0d2b56;
+      --bright-gold: #ffc72c;
+      --white: #ffffff;
+      --light-blue: #5b92e5;
+      --gray: #f3f4f6;
+      --text-dark: #1f2937;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--white) 0%, var(--gray) 30%, var(--primary-blue) 100%);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, rgba(13, 43, 86, 0.9) 0%, rgba(91, 146, 229, 0.8) 50%, rgba(255, 199, 44, 0.9) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('crash_test.jpg') center/cover;
+      opacity: 0.3;
+      z-index: 0;
+    }
+    
+    .btn-gold {
+      background: var(--bright-gold);
+      color: var(--primary-blue);
+      border: 2px solid var(--bright-gold);
+      transition: all 0.3s ease;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-gold:hover {
+      background: transparent;
+      color: var(--bright-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 199, 44, 0.4);
+    }
+    
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-gold:hover::before {
+      left: 100%;
+    }
+    
+    .band-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--bright-gold);
+      border-radius: 16px;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .band-card:hover {
+      box-shadow: 0 20px 40px rgba(255, 199, 44, 0.3);
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--light-blue);
+    }
+    
+    .band-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 199, 44, 0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .band-card:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .live-clock {
+      color: var(--bright-gold);
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 199, 44, 0.5);
+    }
+    
+    .marquee-text {
+      animation: scroll-left 30s linear infinite;
+      color: var(--primary-blue);
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 199, 44, 0.3);
+    }
+    
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    
+    .music-particle {
+      animation: float 15s infinite linear;
+      opacity: 0.6;
+      filter: blur(0.5px);
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    
+    .hero-title {
+      background: linear-gradient(135deg, var(--white) 0%, var(--bright-gold) 50%, var(--white) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(255, 199, 44, 0.5);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--bright-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .stats-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--bright-gold);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .stats-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 199, 44, 0.3);
+    }
+    
+    .performance-image {
+      border-radius: 12px;
+      border: 3px solid var(--bright-gold);
+      transition: all 0.3s ease;
+    }
+    
+    .performance-image:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 199, 44, 0.4);
+    }
+  </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/95 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full shadow-lg">
+        <span class="text-blue-900 font-bold text-xl">Pride of Casa Grande</span>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="gallery.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Gallery</a>
+        <a href="concert.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Concert Season</a>
+        <a href="winter-guard.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Guard</a>
+        <a href="winter-percussion.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Percussion</a>
+        <a href="volunteer.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Volunteer & Donate</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-blue-900 mobile-menu-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden mt-4 pb-4">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="volunteer.html" class="text-blue-900 font-semibold hover:text-yellow-500 transition">Volunteer & Donate</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Particles Background -->
+  <div id="music-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="content-overlay text-center px-6 max-w-6xl mx-auto relative z-10">
+      <h1 class="hero-title text-6xl md:text-8xl font-black mb-4 animate-pulse">
+        PRIDE OF
+      </h1>
+      <h2 class="hero-title text-5xl md:text-7xl font-black mb-6">
+        CASA GRANDE
+      </h2>
+      <p class="text-xl md:text-2xl text-white mt-6 mb-8 font-medium">
+        Where Tradition Meets Excellence 🎵
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <button class="btn-gold px-8 py-4 rounded-lg text-lg" onclick="window.location.href='concert.html'">
+          <i class="fas fa-calendar-alt mr-2"></i>Upcoming Shows
+        </button>
+        <button class="btn-gold px-8 py-4 rounded-lg text-lg" onclick="window.location.href='awards.html'">
+          <i class="fas fa-trophy mr-2"></i>View Achievements
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Ticker -->
+  <section class="bg-blue-900 py-4 overflow-hidden">
+    <div class="whitespace-nowrap">
+      <div class="marquee-text inline-block text-lg">
+        🏆 Southern Region Champion 2025 • Division 5A • Score: 86.2875 • Next: State Championships • 🎵 Best Music Award • Best General Effect Award • 🥁 Best Percussion •
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Performance Images -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-black text-center text-blue-900 mb-12">Recent Performances</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="performance-container">
+          <img src="regional.png" 
+               alt="Band Formation" class="performance-image w-full h-64 object-cover">
+          <div class="mt-4 text-center">
+            <h3 class="text-xl font-bold text-blue-900">Regional Championships</h3>
+            <p class="text-gray-700">Outstanding formation and musical excellence</p>
+          </div>
+        </div>
+        <div class="performance-container">
+          <img src="perc.jpg" 
+               alt="Drumline Performance" class="performance-image w-full h-64 object-cover">
+          <div class="mt-4 text-center">
+            <h3 class="text-xl font-bold text-blue-900">Powerful Percussion</h3>
+            <p class="text-gray-700">Dynamic drumline showcasing rhythm and precision</p>
+          </div>
+        </div>
+        <div class="performance-container">
+          <img src="practice.jpg" 
+               alt="Band Rehearsal" class="performance-image w-full h-64 object-cover">
+          <div class="mt-4 text-center">
+            <h3 class="text-xl font-bold text-blue-900">Dedicated Practice</h3>
+            <p class="text-gray-700">Hard work and commitment to excellence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Blocks -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="band-card p-8 text-center fade-in">
+        <div class="text-6xl text-yellow-500 mb-6">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-blue-900 mb-4">Upcoming Shows</h3>
+        <p class="text-gray-700 mb-6">Stay updated with our performance schedule and never miss an exciting show.</p>
+        <button class="btn-gold px-6 py-3 rounded-lg w-full" onclick="window.location.href='concert.html'">
+          <i class="fas fa-arrow-right mr-2"></i>View Schedule
+        </button>
+      </div>
+      
+      <div class="band-card p-8 text-center fade-in">
+        <div class="text-6xl text-yellow-500 mb-6">
+          <i class="fas fa-camera"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-blue-900 mb-4">Photos & Videos</h3>
+        <p class="text-gray-700 mb-6">Experience our performances through our extensive media gallery.</p>
+        <button class="btn-gold px-6 py-3 rounded-lg w-full" onclick="window.location.href='gallery.html'">
+          <i class="fas fa-images mr-2"></i>Gallery
+        </button>
+      </div>
+      
+      <div class="band-card p-8 text-center fade-in">
+        <div class="text-6xl text-yellow-500 mb-6">
+          <i class="fas fa-share-alt"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-blue-900 mb-4">Connect With Us</h3>
+        <p class="text-gray-700 mb-6">Follow our journey on social media and stay connected with the band.</p>
+        <button class="btn-gold px-6 py-3 rounded-lg w-full" onclick="window.open('https://www.instagram.com/pride_of_casagrande/', '_blank')">
+          <i class="fas fa-heart mr-2"></i>Follow Us
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance Stats -->
+  <section class="py-20 bg-blue-900/10">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-black text-center text-blue-900 mb-12">2025 Season Highlights</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="stats-card p-6 fade-in">
+          <div class="text-5xl font-black text-blue-900 mb-2">5A</div>
+          <div class="text-blue-800 text-lg font-semibold">Division</div>
+          <div class="text-sm text-gray-600 mt-2">Competition Level</div>
+        </div>
+        <div class="stats-card p-6 fade-in">
+          <div class="text-5xl font-black text-yellow-500 mb-2">86.3</div>
+          <div class="text-blue-800 text-lg font-semibold">Latest Score</div>
+          <div class="text-sm text-gray-600 mt-2">Regional Championship</div>
+        </div>
+        <div class="stats-card p-6 fade-in">
+          <div class="text-5xl font-black text-blue-700 mb-2">1st</div>
+          <div class="text-blue-800 text-lg font-semibold">Region Place</div>
+          <div class="text-sm text-gray-600 mt-2">Southern Region</div>
+        </div>
+        <div class="stats-card p-6 fade-in">
+          <div class="text-5xl font-black text-yellow-600 mb-2">2025</div>
+          <div class="text-blue-800 text-lg font-semibold">Champion Year</div>
+          <div class="text-sm text-gray-600 mt-2">Current Season</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-black text-center text-blue-900 mb-12">Performance Highlights</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="band-card p-6 text-center">
+          <div class="video-placeholder bg-gray-200 rounded-lg h-64 flex items-center justify-center mb-4 cursor-pointer">
+            <div class="text-center">
+              <i class="fas fa-play-circle text-6xl text-blue-900 mb-4"></i>
+              <p class="text-blue-900 font-semibold">Regional Championship Performance</p>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">2025 Regional Championships</h3>
+          <p class="text-gray-700">Watch our award-winning performance that scored 86.2875</p>
+        </div>
+        
+        <div class="band-card p-6 text-center">
+          <div class="video-placeholder bg-gray-200 rounded-lg h-64 flex items-center justify-center mb-4 cursor-pointer">
+            <div class="text-center">
+              <i class="fas fa-play-circle text-6xl text-blue-900 mb-4"></i>
+              <p class="text-blue-900 font-semibold">Season Highlights Reel</p>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Season Highlights</h3>
+          <p class="text-gray-700">Best moments from our 2025 championship season</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="py-20 bg-gradient-to-r from-blue-900 to-blue-800 text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-black mb-8">Explore More</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <a href="band-staff.html" class="block p-6 bg-white/10 rounded-lg hover:bg-white/20 transition">
+          <i class="fas fa-users text-4xl mb-4 text-yellow-400"></i>
+          <h3 class="text-xl font-bold mb-2">Meet the Team</h3>
+          <p class="text-blue-200">Get to know our directors, staff, and talented musicians</p>
+        </a>
+        <a href="awards.html" class="block p-6 bg-white/10 rounded-lg hover:bg-white/20 transition">
+          <i class="fas fa-trophy text-4xl mb-4 text-yellow-400"></i>
+          <h3 class="text-xl font-bold mb-2">Our Achievements</h3>
+          <p class="text-blue-200">View our scores, awards, and competition results</p>
+        </a>
+        <a href="history.html" class="block p-6 bg-white/10 rounded-lg hover:bg-white/20 transition">
+          <i class="fas fa-history text-4xl mb-4 text-yellow-400"></i>
+          <h3 class="text-xl font-bold mb-2">Our History</h3>
+          <p class="text-blue-200">Discover our journey through past shows and memories</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-blue-900 text-xl"></i>
+        </div>
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+</body>
+</html>

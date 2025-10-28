@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Guard - Pride of Casa Grande</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #0d2b56;
+      --bright-gold: #ffc72c;
+      --white: #ffffff;
+      --light-blue: #5b92e5;
+      --gray: #f3f4f6;
+      --text-dark: #1f2937;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--white) 0%, var(--gray) 30%, var(--primary-blue) 100%);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    
+    .guard-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--bright-gold);
+      border-radius: 16px;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .guard-card:hover {
+      box-shadow: 0 20px 40px rgba(255, 199, 44, 0.3);
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--light-blue);
+    }
+    
+    .guard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 199, 44, 0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .guard-card:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .guard-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .member-card {
+      background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+      color: var(--white);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .member-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(13, 43, 86, 0.4);
+    }
+    
+    .placeholder-image {
+      background: linear-gradient(135deg, var(--light-blue), var(--bright-gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--bright-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .competition-card {
+      background: linear-gradient(135deg, var(--bright-gold), #ff8c00);
+      color: var(--primary-blue);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .competition-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 199, 44, 0.4);
+    }
+  </style>
+<base target="_blank">
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/95 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full shadow-lg">
+        <span class="text-blue-900 font-bold text-xl">Pride of Casa Grande</span>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="gallery.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Gallery</a>
+        <a href="concert.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Concert Season</a>
+        <a href="winter-guard.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Guard</a>
+        <a href="winter-percussion.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Percussion</a>
+        <a href="volunteer.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Volunteer & Donate</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-blue-900 mobile-menu-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Particles Background -->
+  <div id="music-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Header Section -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-black text-blue-900 mb-6">
+        Winter Guard
+      </h1>
+      <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">
+        Experience the artistry and athleticism of our award-winning winter guard program
+      </p>
+    </div>
+  </section>
+
+  <!-- Program Overview -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Program Overview</h2>
+      
+      <div class="guard-card p-8 mb-12">
+        <div class="flex items-center mb-6">
+          <i class="fas fa-star text-4xl text-yellow-500 mr-4"></i>
+          <div>
+            <h3 class="text-2xl font-bold text-blue-900">Scholastic AA Winter Guard</h3>
+            <p class="text-gray-600">Competing in Winter Guard Arizona (WGAZ) Circuit</p>
+          </div>
+        </div>
+        <p class="text-gray-700 leading-relaxed mb-6">
+          Our Winter Guard program combines dance, flag work, and visual storytelling to create captivating indoor performances. 
+          As a Scholastic AA unit in the WGAZ circuit, we compete against other high school programs throughout Arizona, 
+          showcasing our students' dedication to artistry and technical excellence.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="text-3xl font-black text-blue-900 mb-2">2nd</div>
+            <div class="text-sm text-gray-600">2014 State Championship</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-black text-yellow-500 mb-2">75.960</div>
+            <div class="text-sm text-gray-600">Highest State Score</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-black text-blue-700 mb-2">Scholastic</div>
+            <div class="text-sm text-gray-600">AA Classification</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competition Season -->
+  <section class="pb-16 px-6 bg-gradient-to-r from-blue-900/10 to-blue-800/10">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Competition Season</h2>
+      
+      <div class="competition-card p-8 text-center mb-8">
+        <div class="text-6xl text-blue-900 mb-4">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <h3 class="text-3xl font-bold mb-4">2025 Winter Season</h3>
+        <p class="text-xl mb-6">Season preparation underway</p>
+        <p class="text-lg mb-6">
+          Our winter guard is currently preparing for the upcoming WGAZ competition season. 
+          Stay tuned for show announcements and competition schedule.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white/20 p-4 rounded-lg">
+            <h4 class="font-bold mb-2">Rehearsals</h4>
+            <p class="text-sm">Regular practice sessions</p>
+          </div>
+          <div class="bg-white/20 p-4 rounded-lg">
+            <h4 class="font-bold mb-2">Choreography</h4>
+            <p class="text-sm">Routine development</p>
+          </div>
+          <div class="bg-white/20 p-4 rounded-lg">
+            <h4 class="font-bold mb-2">Equipment</h4>
+            <p class="text-sm">Flag and prop work</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Staff -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Meet the Staff</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="member-card p-6 text-center">
+          <div class="placeholder-image">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Sarah Chen</h3>
+          <p class="text-sm opacity-80 mb-4">Winter Guard Director</p>
+          <p class="text-sm leading-relaxed">
+            Leads our winter guard program with expertise in visual design and choreography. 
+            Brings years of performance and teaching experience to create award-winning shows.
+          </p>
+        </div>
+
+        <div class="member-card p-6 text-center">
+          <div class="placeholder-image">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Chloe Anderson</h3>
+          <p class="text-sm opacity-80 mb-4">Color Guard Captain</p>
+          <p class="text-sm leading-relaxed">
+            4th year member serving as student leader. Demonstrates exceptional skill in dance, 
+            flag technique, and leadership development.
+          </p>
+        </div>
+
+        <div class="member-card p-6 text-center">
+          <div class="placeholder-image">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Support Staff</h3>
+          <p class="text-sm opacity-80 mb-4">Technical & Design Team</p>
+          <p class="text-sm leading-relaxed">
+            Dedicated team of volunteers and assistants supporting costume design, 
+            prop construction, and technical production elements.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Training -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Skills & Training</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="guard-card p-6 text-center">
+          <div class="text-4xl text-yellow-500 mb-4">
+            <i class="fas fa-flag"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Flag Technique</h3>
+          <p class="text-gray-700 text-sm">
+            Mastering flag fundamentals, spins, tosses, and advanced manipulation techniques 
+            for dynamic visual effects.
+          </p>
+        </div>
+
+        <div class="guard-card p-6 text-center">
+          <div class="text-4xl text-yellow-500 mb-4">
+            <i class="fas fa-child"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Dance Fundamentals</h3>
+          <p class="text-gray-700 text-sm">
+            Building strong dance technique including ballet, modern, and contemporary 
+            movement styles essential for guard performance.
+          </p>
+        </div>
+
+        <div class="guard-card p-6 text-center">
+          <div class="text-4xl text-yellow-500 mb-4">
+            <i class="fas fa-theater-masks"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Performance Quality</h3>
+          <p class="text-gray-700 text-sm">
+            Developing stage presence, emotional expression, and the ability to 
+            connect with audiences through movement and expression.
+          </p>
+        </div>
+
+        <div class="guard-card p-6 text-center">
+          <div class="text-4xl text-yellow-500 mb-4">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Team Coordination</h3>
+          <p class="text-gray-700 text-sm">
+            Learning to work as a unified ensemble, maintaining synchronization 
+            and creating cohesive visual presentations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Historical Achievements -->
+  <section class="pb-16 px-6 bg-gradient-to-r from-blue-900/10 to-blue-800/10">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Historical Achievements</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="guard-card p-8">
+          <div class="flex items-center mb-6">
+            <i class="fas fa-medal text-4xl text-yellow-500 mr-4"></i>
+            <div>
+              <h3 class="text-2xl font-bold text-blue-900">2014 State Championship</h3>
+              <p class="text-gray-600">WGAZ Scholastic AA Finals</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold">Final Score:</span>
+              <span class="text-2xl font-bold text-yellow-500">75.960</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-semibold">Placement:</span>
+              <span class="text-xl font-bold text-blue-900">2nd Place</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-semibold">Classification:</span>
+              <span class="text-lg text-gray-700">Scholastic AA</span>
+            </div>
+          </div>
+          <p class="text-gray-700 mt-4 text-sm leading-relaxed">
+            This performance marked the highest achievement in our winter guard program's history, 
+            showcasing exceptional technical skill and artistic expression at the state level.
+          </p>
+        </div>
+
+        <div class="guard-card p-8">
+          <div class="flex items-center mb-6">
+            <i class="fas fa-trophy text-4xl text-yellow-500 mr-4"></i>
+            <div>
+              <h3 class="text-2xl font-bold text-blue-900">Season Highlights</h3>
+              <p class="text-gray-600">Multiple Competition Success</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-green-500 mr-2"></i>
+              <span class="text-sm">Casa Grande Show - 1st Place (75.010)</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-green-500 mr-2"></i>
+              <span class="text-sm">Multiple circuit event victories</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-green-500 mr-2"></i>
+              <span class="text-sm">Consistent top-tier competitive performance</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-green-500 mr-2"></i>
+              <span class="text-sm">Outstanding visual and technical achievement</span>
+            </div>
+          </div>
+          <p class="text-gray-700 mt-4 text-sm leading-relaxed">
+            The 2014 season established our program as a competitive force in Arizona winter guard, 
+            with consistent excellence throughout the competition circuit.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-blue-900 text-xl"></i>
+        </div>
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="https://www.instagram.com/pride_of_casagrande/" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+</body>
+</html>uary 8, 2025 • 2:00 PM</p>
+              </div>
+              <div class="mt-4 md:mt-0">
+                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Completed</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <strong class="text-blue-800">Location:</strong>
+                <p>Mountain View High School</p>
+              </div>
+              <div>
+                <strong class="text-blue-800">Results:</strong>
+                <p>Varsity: 1st Place (79.8)</p>
+                <p>JV: 1st Place (68.5)</p>
+              </div>
+              <div>
+                <strong class="text-blue-800">All Ensembles:</strong>
+                <p>Varsity, JV, Cadet</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="schedule-item p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+              <div>
+                <h3 class="text-2xl font-bold text-blue-900">Winter Guard Arizona - Championships</h3>
+                <p class="text-gray-600">March 15, 2025 • 6:00 PM</p>
+              </div>
+              <div class="mt-4 md:mt-0">
+                <span class="bg-yellow-400 text-blue-900 px-3 py-1 rounded-full text-sm font-semibold">Upcoming</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <strong class="text-blue-800">Location:</strong>
+                <p>Desert Ridge High School</p>
+              </div>
+              <div>
+                <strong class="text-blue-800">Championship Event</strong>
+                <p>Final competition of the season</p>
+              </div>
+              <div>
+                <strong class="text-blue-800">All Ensembles:</strong>
+                <p>Varsity, JV, Cadet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills and Training -->
+  <section class="pb-20 px-6 bg-blue-900/5">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-black text-center text-blue-900 mb-12">Skills & Training</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-flag text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-3">Flag Technique</h3>
+          <p class="text-gray-700 text-sm">
+            Basic to advanced flag work including tosses, spins, flourishes, and body integration
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-crosshairs text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-3">Rifle Skills</h3>
+          <p class="text-gray-700 text-sm">
+            Single and double rifle tosses, spins, catches, and complex manipulation patterns
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-khanda text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-3">Sabre Technique</h3>
+          <p class="text-gray-700 text-sm">
+            Elegant sabre work including cuts, thrusts, and sophisticated handling techniques
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-running text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-3">Dance & Movement</h3>
+          <p class="text-gray-700 text-sm">
+            Contemporary dance, ballet, jazz, and expressive movement integrated with equipment
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff -->
+  <section class="pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-black text-center text-blue-900 mb-12">Meet Our Staff</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="guard-card p-6 text-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-user text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Rachel Green</h3>
+          <p class="text-sm text-gray-600 mb-4">Program Director & Varsity Coach</p>
+          <p class="text-gray-700 text-sm">
+            8 years directing winter guard programs. Former DCI color guard member 
+            with extensive performance and design experience.
+          </p>
+        </div>
+        
+        <div class="guard-card p-6 text-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-user text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Emily Walters</h3>
+          <p class="text-sm text-gray-600 mb-4">Visual Designer & JV Coach</p>
+          <p class="text-gray-700 text-sm">
+            Professional choreographer and visual designer. Specializes in 
+            contemporary movement and innovative equipment integration.
+          </p>
+        </div>
+        
+        <div class="guard-card p-6 text-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-user text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-blue-900 mb-2">Marcus Johnson</h3>
+          <p class="text-sm text-gray-600 mb-4">Equipment Tech & Cadet Coach</p>
+          <p class="text-gray-700 text-sm">
+            Expert in equipment repair and maintenance. Former college winter guard 
+            performer with strong technical skills and teaching experience.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <img src="band-logo.png" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full">
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Create music particles
+      createMusicParticles();
+      
+      // Animate skill bars on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const progressBars = entry.target.querySelectorAll('.skill-progress');
+            progressBars.forEach(bar => {
+              const width = bar.style.width;
+              bar.style.width = '0%';
+              setTimeout(() => {
+                bar.style.width = width;
+              }, 200);
+            });
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.guard-card').forEach(card => {
+        observer.observe(card);
+      });
+    });
+
+    function createMusicParticles() {
+      const container = document.getElementById('music-particles');
+      if (!container) return;
+      
+      const musicSymbols = ['♪', '♫', '♬', '♩', '🎵', '🎶', '🎼', '🥁', '🎺', '🎸', '🎹', '🎷', '🎻'];
+      const colors = ['#ffc72c', '#0d2b56', '#ffffff', '#5b92e5'];
+      
+      for (let i = 0; i < 60; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'music-particle';
+        particle.style.cssText = `
+          position: absolute;
+          font-size: ${Math.random() * 25 + 12}px;
+          color: ${colors[Math.floor(Math.random() * colors.length)]};
+          opacity: ${Math.random() * 0.4 + 0.4};
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          pointer-events: none;
+          z-index: 1;
+          animation: float ${Math.random() * 15 + 12}s infinite linear;
+          filter: blur(0.3px);
+          text-shadow: 0 0 8px currentColor;
+        `;
+        particle.textContent = musicSymbols[Math.floor(Math.random() * musicSymbols.length)];
+        container.appendChild(particle);
+      }
+    }
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

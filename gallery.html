@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Pride of Casa Grande</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #0d2b56;
+      --bright-gold: #ffc72c;
+      --white: #ffffff;
+      --light-blue: #5b92e5;
+      --gray: #f3f4f6;
+      --text-dark: #1f2937;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--white) 0%, var(--gray) 30%, var(--primary-blue) 100%);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid var(--bright-gold);
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 199, 44, 0.4);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--bright-gold);
+      color: var(--primary-blue);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--bright-gold);
+      color: var(--primary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 199, 44, 0.3);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--bright-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Fullscreen Modal */
+    .fullscreen-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .fullscreen-modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .modal-nav.prev {
+      left: -60px;
+    }
+    
+    .modal-nav.next {
+      right: -60px;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: -60px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+    
+    .gallery-item.hidden {
+      display: none;
+    }
+    
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: white;
+      padding: 1rem;
+      transform: translateY(100%);
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover .image-overlay {
+      transform: translateY(0);
+    }
+  </style>
+<base target="_blank">
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/95 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full shadow-lg">
+        <span class="text-blue-900 font-bold text-xl">Pride of Casa Grande</span>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="gallery.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Gallery</a>
+        <a href="concert.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Concert Season</a>
+        <a href="winter-guard.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Guard</a>
+        <a href="winter-percussion.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Percussion</a>
+        <a href="volunteer.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Volunteer & Donate</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-blue-900 mobile-menu-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Particles Background -->
+  <div id="music-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Header Section -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-black text-blue-900 mb-6">
+        Photo Gallery
+      </h1>
+      <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">
+        Capturing the moments, performances, and memories of the Pride of Casa Grande
+      </p>
+      
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="performances">Performances</button>
+        <button class="filter-btn" data-filter="competitions">Competitions</button>
+        <button class="filter-btn" data-filter="rehearsals">Rehearsals</button>
+        <button class="filter-btn" data-filter="awards">Awards & Recognition</button>
+        <button class="filter-btn" data-filter="behind-scenes">Behind the Scenes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="gallery-grid">
+        
+        <!-- Performance Images -->
+        <div class="gallery-item aspect-square" data-category="performances" data-image="https://kimi-web-img.moonshot.cn/img/banddirector.com/4f8f00abc2f363681303eb63abb83b8dd511cc0e.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/banddirector.com/4f8f00abc2f363681303eb63abb83b8dd511cc0e.jpg" alt="Band Performance">
+          <div class="image-overlay">
+            <h4 class="font-bold">Field Show Performance</h4>
+            <p class="text-sm opacity-80">Halftime show excellence</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="performances" data-image="https://kimi-web-img.moonshot.cn/img/banddirector.com/eb73b910008a9e95ba22b1ce8f19372e06ad2504.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/banddirector.com/eb73b910008a9e95ba22b1ce8f19372e06ad2504.jpg" alt="Band Formation">
+          <div class="image-overlay">
+            <h4 class="font-bold">Precision Formation</h4>
+            <p class="text-sm opacity-80">Perfect drill execution</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="performances" data-image="https://kimi-web-img.moonshot.cn/img/crowdfunding.ncsu.edu/775117e6b5a6a9bb54e45e314e7d2f3d82cace23.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/crowdfunding.ncsu.edu/775117e6b5a6a9bb54e45e314e7d2f3d82cace23.jpg" alt="Drum Major">
+          <div class="image-overlay">
+            <h4 class="font-bold">Drum Major Leadership</h4>
+            <p class="text-sm opacity-80">Leading with excellence</p>
+          </div>
+        </div>
+
+        <!-- Competition Images -->
+        <div class="gallery-item aspect-square" data-category="competitions" data-image="https://kimi-web-img.moonshot.cn/img/cdn.pixabay.com/85a54cb6c5f55c110263bdd246f1600ca739224c.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/cdn.pixabay.com/85a54cb6c5f55c110263bdd246f1600ca739224c.jpg" alt="Competition Field">
+          <div class="image-overlay">
+            <h4 class="font-bold">Competition Day</h4>
+            <p class="text-sm opacity-80">State championship level</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="competitions" data-image="https://kimi-web-img.moonshot.cn/img/www.brownsburgbands.com/ae666a0a535ba4113bfb6b1b3ac4a8f41cbe858c.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/www.brownsburgbands.com/ae666a0a535ba4113bfb6b1b3ac4a8f41cbe858c.jpg" alt="Band Competition">
+          <div class="image-overlay">
+            <h4 class="font-bold">Regional Competition</h4>
+            <p class="text-sm opacity-80">High-level performance</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="competitions" data-image="https://kimi-web-img.moonshot.cn/img/i.ytimg.com/58662138b9a682a6dcdedc29e30b10dad9195d56.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/i.ytimg.com/58662138b9a682a6dcdedc29e30b10dad9195d56.jpg" alt="Award Ceremony">
+          <div class="image-overlay">
+            <h4 class="font-bold">Award Ceremony</h4>
+            <p class="text-sm opacity-80">Celebrating success</p>
+          </div>
+        </div>
+
+        <!-- Rehearsal Images -->
+        <div class="gallery-item aspect-square" data-category="rehearsals" data-image="https://kimi-web-img.moonshot.cn/img/regional.png">
+          <img src="https://kimi-web-img.moonshot.cn/img/regional.png" alt="Band Rehearsal">
+          <div class="image-overlay">
+            <h4 class="font-bold">Practice Session</h4>
+            <p class="text-sm opacity-80">Dedicated rehearsal time</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="rehearsals" data-image="https://kimi-web-img.moonshot.cn/img/practice.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/practice.jpg" alt="Sectional Practice">
+          <div class="image-overlay">
+            <h4 class="font-bold">Sectional Work</h4>
+            <p class="text-sm opacity-80">Perfecting every detail</p>
+          </div>
+        </div>
+
+        <!-- Awards Images -->
+        <div class="gallery-item aspect-square" data-category="awards" data-image="https://kimi-web-img.moonshot.cn/img/awards-ceremony.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/awards-ceremony.jpg" alt="Awards Ceremony" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNWI5MmU1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+8J+TujwvdGV4dD48L3N2Zz4='">
+          <div class="image-overlay">
+            <h4 class="font-bold">Championship Awards</h4>
+            <p class="text-sm opacity-80">Celebrating victory</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="awards" data-image="https://kimi-web-img.moonshot.cn/img/trophy-display.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/trophy-display.jpg" alt="Trophy Display" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZjNzJjIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0iIzBkMmI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuM2VtIj7wn4+EPC90ZXh0Pjwvc3ZnPg=='">
+          <div class="image-overlay">
+            <h4 class="font-bold">Trophy Collection</h4>
+            <p class="text-sm opacity-80">Years of excellence</p>
+          </div>
+        </div>
+
+        <!-- Behind the Scenes Images -->
+        <div class="gallery-item aspect-square" data-category="behind-scenes" data-image="https://kimi-web-img.moonshot.cn/img/backstage.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/backstage.jpg" alt="Backstage" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGQyYjU2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+8J+TqDwvdGV4dD48L3N2Zz4='">
+          <div class="image-overlay">
+            <h4 class="font-bold">Behind the Scenes</h4>
+            <p class="text-sm opacity-80">Team preparation</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="behind-scenes" data-image="https://kimi-web-img.moonshot.cn/img/bonding.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/bonding.jpg" alt="Team Bonding" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuM2VtIj7wn4yVPC90ZXh0Pjwvc3ZnPg=='">
+          <div class="image-overlay">
+            <h4 class="font-bold">Team Bonding</h4>
+            <p class="text-sm opacity-80">Building friendships</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="performances" data-image="https://kimi-web-img.moonshot.cn/img/perc.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/perc.jpg" alt="Percussion Section">
+          <div class="image-overlay">
+            <h4 class="font-bold">Percussion Power</h4>
+            <p class="text-sm opacity-80">Dynamic drumline</p>
+          </div>
+        </div>
+
+        <!-- Additional placeholder images -->
+        <div class="gallery-item aspect-square" data-category="performances" data-image="https://kimi-web-img.moonshot.cn/img/color-guard.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/color-guard.jpg" alt="Color Guard" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY2Yjk1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+8J+TqDwvdGV4dD48L3N2Zz4='">
+          <div class="image-overlay">
+            <h4 class="font-bold">Color Guard Artistry</h4>
+            <p class="text-sm opacity-80">Visual performance excellence</p>
+          </div>
+        </div>
+
+        <div class="gallery-item aspect-square" data-category="competitions" data-image="https://kimi-web-img.moonshot.cn/img/state-finals.jpg">
+          <img src="https://kimi-web-img.moonshot.cn/img/state-finals.jpg" alt="State Finals" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjOGI0N2ZmIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+8J+TujwvdGV4dD48L3N2Zz4='">
+          <div class="image-overlay">
+            <h4 class="font-bold">State Finals</h4>
+            <p class="text-sm opacity-80">Championship performance</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Modal -->
+  <div class="fullscreen-modal" id="fullscreen-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">
+        <i class="fas fa-times"></i>
+      </button>
+      <button class="modal-nav prev" id="modal-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <img src="" alt="" class="modal-image" id="modal-image">
+      <button class="modal-nav next" id="modal-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-blue-900 text-xl"></i>
+        </div>
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="https://www.instagram.com/pride_of_casagrande/" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  <script>
+    // Gallery functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const modal = document.getElementById('fullscreen-modal');
+      const modalImage = document.getElementById('modal-image');
+      const modalClose = document.getElementById('modal-close');
+      const modalPrev = document.getElementById('modal-prev');
+      const modalNext = document.getElementById('modal-next');
+      
+      let currentImageIndex = 0;
+      let filteredImages = Array.from(galleryItems);
+      
+      // Filter functionality
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filter = this.dataset.filter;
+          
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filter gallery items
+          galleryItems.forEach(item => {
+            if (filter === 'all' || item.dataset.category === filter) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+          
+          // Update filtered images array
+          filteredImages = Array.from(galleryItems).filter(item => 
+            filter === 'all' || item.dataset.category === filter
+          );
+          
+          // Animate visible items
+          setTimeout(() => {
+            const visibleItems = document.querySelectorAll('.gallery-item:not(.hidden)');
+            visibleItems.forEach((item, index) => {
+              setTimeout(() => {
+                item.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                  item.style.transform = 'scale(1)';
+                }, 200);
+              }, index * 100);
+            });
+          }, 100);
+        });
+      });
+      
+      // Gallery item click to open modal
+      galleryItems.forEach((item, index) => {
+        item.addEventListener('click', function() {
+          const imageSrc = this.dataset.image;
+          currentImageIndex = filteredImages.indexOf(this);
+          openModal(imageSrc);
+        });
+      });
+      
+      // Modal functionality
+      function openModal(imageSrc) {
+        modalImage.src = imageSrc;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+      
+      function showNextImage() {
+        currentImageIndex = (currentImageIndex + 1) % filteredImages.length;
+        modalImage.src = filteredImages[currentImageIndex].dataset.image;
+      }
+      
+      function showPrevImage() {
+        currentImageIndex = (currentImageIndex - 1 + filteredImages.length) % filteredImages.length;
+        modalImage.src = filteredImages[currentImageIndex].dataset.image;
+      }
+      
+      // Modal event listeners
+      modalClose.addEventListener('click', closeModal);
+      modalNext.addEventListener('click', showNextImage);
+      modalPrev.addEventListener('click', showPrevImage);
+      
+      // Close modal on background click
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+      
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (modal.classList.contains('active')) {
+          if (e.key === 'Escape') {
+            closeModal();
+          } else if (e.key === 'ArrowRight') {
+            showNextImage();
+          } else if (e.key === 'ArrowLeft') {
+            showPrevImage();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>         perPage: 1,
+          },
+          1024: {
+            perPage: 2,
+          }
+        }
+      }).mount();
+
+      // Awards Gallery
+      new Splide('#awards-gallery', {
+        type: 'loop',
+        perPage: 3,
+        perMove: 1,
+        gap: '2rem',
+        autoplay: true,
+        interval: 6000,
+        pauseOnHover: true,
+        breakpoints: {
+          768: {
+            perPage: 1,
+          },
+          1024: {
+            perPage: 2,
+          }
+        }
+      }).mount();
+
+      // Category tab functionality
+      const categoryTabs = document.querySelectorAll('.category-tab');
+      const galleryItems = document.querySelectorAll('[data-category]');
+      
+      categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          categoryTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          const category = tab.dataset.category;
+          
+          galleryItems.forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+              item.style.display = 'block';
+              anime({
+                targets: item,
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 400,
+                easing: 'easeOutQuad'
+              });
+            } else {
+              anime({
+                targets: item,
+                opacity: [1, 0],
+                scale: [1, 0.8],
+                duration: 300,
+                easing: 'easeInQuad',
+                complete: () => item.style.display = 'none'
+              });
+            }
+          });
+        });
+      });
+
+      // Video placeholder functionality
+      document.querySelectorAll('.video-placeholder').forEach(video => {
+        video.addEventListener('click', () => {
+          const modal = document.createElement('div');
+          modal.className = 'fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50';
+          modal.innerHTML = `
+            <div class="bg-white rounded-lg p-8 max-w-md mx-4 text-center">
+              <div class="text-4xl mb-4">🎬</div>
+              <h3 class="text-2xl font-bold text-blue-900 mb-4">Video Coming Soon</h3>
+              <p class="text-gray-700 mb-6">This video will be available soon. Check back for updates!</p>
+              <button class="btn-gold px-6 py-3 rounded-lg" onclick="this.closest('.fixed').remove()">
+                Close
+              </button>
+            </div>
+          `;
+          document.body.appendChild(modal);
+        });
+      });
+
+      // Create music particles
+      createMusicParticles();
+    });
+
+    function createMusicParticles() {
+      const container = document.getElementById('music-particles');
+      if (!container) return;
+      
+      const musicSymbols = ['♪', '♫', '♬', '♩', '🎵', '🎶', '🎼', '🥁', '🎺', '🎸', '🎹', '🎷', '🎻'];
+      const colors = ['#ffc72c', '#0d2b56', '#ffffff', '#5b92e5'];
+      
+      for (let i = 0; i < 60; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'music-particle';
+        particle.style.cssText = `
+          position: absolute;
+          font-size: ${Math.random() * 25 + 12}px;
+          color: ${colors[Math.floor(Math.random() * colors.length)]};
+          opacity: ${Math.random() * 0.4 + 0.4};
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          pointer-events: none;
+          z-index: 1;
+          animation: float ${Math.random() * 15 + 12}s infinite linear;
+          filter: blur(0.3px);
+          text-shadow: 0 0 8px currentColor;
+        `;
+        particle.textContent = musicSymbols[Math.floor(Math.random() * musicSymbols.length)];
+        container.appendChild(particle);
+      }
+    }
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

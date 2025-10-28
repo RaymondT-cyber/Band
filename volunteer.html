@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer & Donate - Pride of Casa Grande</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #0d2b56;
+      --bright-gold: #ffc72c;
+      --white: #ffffff;
+      --light-blue: #5b92e5;
+      --gray: #f3f4f6;
+      --text-dark: #1f2937;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--white) 0%, var(--gray) 30%, var(--primary-blue) 100%);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    
+    .volunteer-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--bright-gold);
+      border-radius: 16px;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .volunteer-card:hover {
+      box-shadow: 0 20px 40px rgba(255, 199, 44, 0.3);
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--light-blue);
+    }
+    
+    .volunteer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 199, 44, 0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .volunteer-card:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .volunteer-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .donation-card {
+      background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+      color: var(--white);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .donation-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(13, 43, 86, 0.4);
+    }
+    
+    .opportunity-card {
+      background: linear-gradient(135deg, var(--bright-gold), #ff8c00);
+      color: var(--primary-blue);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .opportunity-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 199, 44, 0.4);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--bright-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .btn-gold {
+      background: var(--bright-gold);
+      color: var(--primary-blue);
+      border: 2px solid var(--bright-gold);
+      transition: all 0.3s ease;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-gold:hover {
+      background: transparent;
+      color: var(--bright-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 199, 44, 0.4);
+    }
+    
+    .form-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--bright-gold);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--primary-blue);
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--light-blue);
+      box-shadow: 0 0 0 3px rgba(91, 146, 229, 0.1);
+    }
+  </style>
+<base target="_blank">
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/95 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full shadow-lg">
+        <span class="text-blue-900 font-bold text-xl">Pride of Casa Grande</span>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="gallery.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Gallery</a>
+        <a href="concert.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Concert Season</a>
+        <a href="winter-guard.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Guard</a>
+        <a href="winter-percussion.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Percussion</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-blue-900 mobile-menu-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Particles Background -->
+  <div id="music-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Header Section -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-black text-blue-900 mb-6">
+        Support Our Band
+      </h1>
+      <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">
+        Join our community of supporters through volunteering or financial contributions to help the Pride of Casa Grande continue its tradition of excellence
+      </p>
+    </div>
+  </section>
+
+  <!-- Volunteer Opportunities -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Volunteer Opportunities</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-bus"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Event Transportation</h3>
+          <p class="text-sm mb-4">
+            Help transport equipment and students to competitions, performances, and events throughout the season.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Varies by event</p>
+          </div>
+        </div>
+
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Meal Support</h3>
+          <p class="text-sm mb-4">
+            Provide meals and refreshments for students during long rehearsal days and competition events.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Flexible scheduling</p>
+          </div>
+        </div>
+
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Equipment Maintenance</h3>
+          <p class="text-sm mb-4">
+            Assist with instrument maintenance, equipment repairs, and setup for performances and rehearsals.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Weekly or as needed</p>
+          </div>
+        </div>
+
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-tshirt"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Uniform Care</h3>
+          <p class="text-sm mb-4">
+            Help with uniform fittings, alterations, cleaning, and organization for performances.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Seasonal peaks</p>
+          </div>
+        </div>
+
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Media & Photography</h3>
+          <p class="text-sm mb-4">
+            Capture photos and videos at events, help with social media, and create promotional materials.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Event-based</p>
+          </div>
+        </div>
+
+        <div class="opportunity-card p-6 text-center">
+          <div class="text-4xl text-blue-900 mb-4">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Fundraising Events</h3>
+          <p class="text-sm mb-4">
+            Organize and staff fundraising activities, car washes, and community outreach events.
+          </p>
+          <div class="bg-white/20 p-3 rounded-lg">
+            <p class="text-xs font-semibold">Time Commitment: Periodic events</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="volunteer-card p-8 text-center">
+        <h3 class="text-2xl font-bold text-blue-900 mb-4">Ready to Help?</h3>
+        <p class="text-gray-700 mb-6">
+          Your time and talents can make a significant difference in our students' experience. 
+          Join our volunteer team and become part of the Pride of Casa Grande family.
+        </p>
+        <button class="btn-gold px-8 py-3 rounded-lg text-lg" onclick="showVolunteerForm()">
+          <i class="fas fa-user-plus mr-2"></i>Sign Up to Volunteer
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation Section -->
+  <section class="pb-16 px-6 bg-gradient-to-r from-blue-900/10 to-blue-800/10">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Financial Support</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <div>
+          <h3 class="text-2xl font-bold text-blue-900 mb-6">Why Your Support Matters</h3>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold text-sm flex-shrink-0">
+                <i class="fas fa-music text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-blue-900">Instrument & Equipment</h4>
+                <p class="text-gray-700 text-sm">Funds help purchase, maintain, and repair instruments and equipment for our growing program.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold text-sm flex-shrink-0">
+                <i class="fas fa-bus text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-blue-900">Transportation</h4>
+                <p class="text-gray-700 text-sm">Your donations help cover transportation costs to competitions, festivals, and performances across Arizona.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold text-sm flex-shrink-0">
+                <i class="fas fa-graduation-cap text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-blue-900">Educational Opportunities</h4>
+                <p class="text-gray-700 text-sm">Support provides masterclasses, clinics, and workshops with professional musicians and educators.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold text-sm flex-shrink-0">
+                <i class="fas fa-users text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-blue-900">Student Support</h4>
+                <p class="text-gray-700 text-sm">Contributions help ensure that all students can participate regardless of financial circumstances.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold text-blue-900 mb-6">Donation Options</h3>
+          
+          <div class="space-y-4 mb-6">
+            <div class="donation-card p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold">General Fund</h4>
+                  <p class="text-sm opacity-80">Support where it's needed most</p>
+                </div>
+                <div class="text-2xl">
+                  <i class="fas fa-heart text-yellow-400"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div class="donation-card p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold">Instrument Fund</h4>
+                  <p class="text-sm opacity-80">Help purchase new instruments</p>
+                </div>
+                <div class="text-2xl">
+                  <i class="fas fa-music text-yellow-400"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div class="donation-card p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold">Travel Fund</h4>
+                  <p class="text-sm opacity-80">Support competition transportation</p>
+                </div>
+                <div class="text-2xl">
+                  <i class="fas fa-bus text-yellow-400"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div class="donation-card p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold">Scholarship Fund</h4>
+                  <p class="text-sm opacity-80">Help students in need</p>
+                </div>
+                <div class="text-2xl">
+                  <i class="fas fa-graduation-cap text-yellow-400"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button class="btn-gold px-8 py-3 rounded-lg text-lg mb-4" onclick="showDonationForm()">
+              <i class="fas fa-donate mr-2"></i>Make a Donation
+            </button>
+            <p class="text-sm text-gray-600">
+              All donations are tax-deductible. receipts provided for tax purposes.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Get in Touch</h2>
+      
+      <div class="volunteer-card p-8 text-center">
+        <h3 class="text-2xl font-bold text-blue-900 mb-6">Questions About Volunteering or Donating?</h3>
+        <p class="text-gray-700 mb-8">
+          We'd love to discuss how you can support the Pride of Casa Grande. 
+          Contact us to learn more about volunteer opportunities or donation options.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center">
+            <div class="text-3xl text-yellow-500 mb-2">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h4 class="font-semibold text-blue-900 mb-2">Email</h4>
+            <p class="text-sm text-gray-700">boosters@prideofcasagrande.com</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="text-3xl text-yellow-500 mb-2">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h4 class="font-semibold text-blue-900 mb-2">Phone</h4>
+            <p class="text-sm text-gray-700">(520) 123-4567</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="text-3xl text-yellow-500 mb-2">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h4 class="font-semibold text-blue-900 mb-2">Meetings</h4>
+            <p class="text-sm text-gray-700">Monthly Booster Meetings</p>
+          </div>
+        </div>
+        
+        <p class="text-sm text-gray-600">
+          Follow us on social media for updates on volunteer opportunities and fundraising events
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer Form Modal -->
+  <div id="volunteer-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-blue-900">Volunteer Sign-Up</h3>
+        <button onclick="closeVolunteerForm()" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Name</label>
+          <input type="text" class="form-input w-full" placeholder="Your full name">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Email</label>
+          <input type="email" class="form-input w-full" placeholder="Your email address">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Phone</label>
+          <input type="tel" class="form-input w-full" placeholder="Your phone number">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Areas of Interest</label>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2"> Transportation
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2"> Meal Support
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2"> Equipment Maintenance
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2"> Fundraising Events
+            </label>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Availability</label>
+          <textarea class="form-input w-full h-20" placeholder="Tell us about your availability..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn-gold w-full py-3 rounded-lg">
+          <i class="fas fa-paper-plane mr-2"></i>Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Donation Form Modal -->
+  <div id="donation-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-2xl font-bold text-blue-900">Make a Donation</h3>
+        <button onclick="closeDonationForm()" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Donation Amount</label>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <button type="button" class="btn-gold py-2 text-sm">$25</button>
+            <button type="button" class="btn-gold py-2 text-sm">$50</button>
+            <button type="button" class="btn-gold py-2 text-sm">$100</button>
+            <button type="button" class="btn-gold py-2 text-sm">$250</button>
+          </div>
+          <input type="number" class="form-input w-full" placeholder="Enter custom amount">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Donation Fund</label>
+          <select class="form-input w-full">
+            <option>General Fund</option>
+            <option>Instrument Fund</option>
+            <option>Travel Fund</option>
+            <option>Scholarship Fund</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Name</label>
+          <input type="text" class="form-input w-full" placeholder="Your name (or Anonymous)">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-blue-900 mb-2">Email</label>
+          <input type="email" class="form-input w-full" placeholder="For receipt purposes">
+        </div>
+        
+        <div>
+          <label class="flex items-center">
+            <input type="checkbox" class="mr-2"> I would like to remain anonymous
+          </label>
+        </div>
+        
+        <button type="submit" class="btn-gold w-full py-3 rounded-lg">
+          <i class="fas fa-credit-card mr-2"></i>Proceed to Payment
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-blue-900 text-xl"></i>
+        </div>
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="https://www.instagram.com/pride_of_casagrande/" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  <script>
+    function showVolunteerForm() {
+      document.getElementById('volunteer-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeVolunteerForm() {
+      document.getElementById('volunteer-modal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+    
+    function showDonationForm() {
+      document.getElementById('donation-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeDonationForm() {
+      document.getElementById('donation-modal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+    
+    // Close modals on background click
+    document.getElementById('volunteer-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeVolunteerForm();
+    });
+    
+    document.getElementById('donation-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeDonationForm();
+    });
+    
+    // Close modals on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeVolunteerForm();
+        closeDonationForm();
+      }
+    });
+  </script>
+</body>
+</html>

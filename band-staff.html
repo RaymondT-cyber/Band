@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Band & Staff - Pride of Casa Grande</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #0d2b56;
+      --bright-gold: #ffc72c;
+      --white: #ffffff;
+      --light-blue: #5b92e5;
+      --gray: #f3f4f6;
+      --text-dark: #1f2937;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--white) 0%, var(--gray) 30%, var(--primary-blue) 100%);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    
+    .flip-card {
+      perspective: 1000px;
+      width: 280px;
+      height: 380px;
+      margin: 0 auto;
+    }
+    
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid var(--bright-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+    
+    .section-title {
+      color: var(--primary-blue);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .section-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--bright-gold);
+      color: var(--primary-blue);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    
+    .section-btn.active, .section-btn:hover {
+      background: var(--bright-gold);
+      color: var(--primary-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 199, 44, 0.3);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--bright-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .member-card {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 0.5s ease;
+    }
+    
+    .member-card.hidden {
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+    
+    .placeholder-image {
+      background: linear-gradient(135deg, var(--light-blue), var(--bright-gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+    }
+  </style>
+<base target="_blank">
+</head>
+<body class="overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/95 backdrop-blur-md border-b-2 border-yellow-400 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Pride of Casa Grande Logo" class="w-12 h-12 rounded-full shadow-lg">
+        <span class="text-blue-900 font-bold text-xl">Pride of Casa Grande</span>
+      </div>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Home</a>
+        <a href="band-staff.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Band & Staff</a>
+        <a href="awards.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Awards & Scores</a>
+        <a href="history.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">History & Shows</a>
+        <a href="gallery.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Gallery</a>
+        <a href="concert.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Concert Season</a>
+        <a href="winter-guard.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Guard</a>
+        <a href="winter-percussion.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Winter Percussion</a>
+        <a href="volunteer.html" class="nav-link text-blue-900 font-semibold hover:text-yellow-500 transition">Volunteer & Donate</a>
+      </div>
+      <div class="md:hidden">
+        <button class="text-blue-900 mobile-menu-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Music Particles Background -->
+  <div id="music-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Header Section -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-black text-blue-900 mb-6">
+        Meet Our Team
+      </h1>
+      <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">
+        Get to know the talented directors, staff, and musicians who make up the Pride of Casa Grande
+      </p>
+      
+      <!-- Section Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button class="section-btn active" data-section="all">All Members</button>
+        <button class="section-btn" data-section="directors">Directors & Staff</button>
+        <button class="section-btn" data-section="brass">Brass Section</button>
+        <button class="section-btn" data-section="woodwinds">Woodwinds</button>
+        <button class="section-btn" data-section="percussion">Percussion</button>
+        <button class="section-btn" data-section="color-guard">Color Guard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directors & Staff Section -->
+  <section class="pb-16 px-6" id="directors-section">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center section-title mb-12">Directors & Staff</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="directors-grid">
+        
+        <!-- Band Director -->
+        <div class="flip-card member-card" data-category="directors">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Martin Hebda</h3>
+              <p class="text-sm text-gray-600 font-semibold">Band Director</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-star text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Martin Hebda</h3>
+              <p class="text-sm leading-relaxed">
+                Leading Pride of Casa Grande since 2001. Built the program from 70 to 120+ students. 
+                3× State Champion director with over 20 years of experience in music education.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assistant Director -->
+        <div class="flip-card member-card" data-category="directors">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Sarah Chen</h3>
+              <p class="text-sm text-gray-600 font-semibold">Assistant Director</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-music text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Sarah Chen</h3>
+              <p class="text-sm leading-relaxed">
+                Woodwinds specialist with UCLA Music Education degree. 
+                Expert in visual design and musical arrangement. 
+                Brings creativity and innovation to every performance.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-star text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Percussion Instructor -->
+        <div class="flip-card member-card" data-category="directors">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-drum"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">David Rodriguez</h3>
+              <p class="text-sm text-gray-600 font-semibold">Percussion Instructor</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-drum text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">David Rodriguez</h3>
+              <p class="text-sm leading-relaxed">
+                DCI veteran with 10+ years teaching experience. 
+                Specializes in battery and front ensemble techniques. 
+                Passionate about rhythm and percussion excellence.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-drum text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brass Section -->
+  <section class="pb-16 px-6" id="brass-section">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center section-title mb-12">Brass Section</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="brass-grid">
+        
+        <!-- Trumpets -->
+        <div class="flip-card member-card" data-category="brass" data-instrument="trumpet">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Alex Thompson</h3>
+              <p class="text-sm text-gray-600 font-semibold">Trumpet Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Alex Thompson</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member and section leader. Leads trumpet section with precision and musicality. 
+                All-State musician and future music education major.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-trumpet text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card member-card" data-category="brass" data-instrument="trumpet">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Emma Wilson</h3>
+              <p class="text-sm text-gray-600 font-semibold">Trumpet</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-music text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Emma Wilson</h3>
+              <p class="text-sm leading-relaxed">
+                3rd year member with exceptional range and tone. 
+                Contributing to the powerful brass sound of Pride of Casa Grande.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-trumpet text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mellophones -->
+        <div class="flip-card member-card" data-category="brass" data-instrument="mellophone">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Jordan Lee</h3>
+              <p class="text-sm text-gray-600 font-semibold">Mellophone Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Jordan Lee</h3>
+              <p class="text-sm leading-relaxed">
+                3rd year member leading the mellophone section. 
+                Provides the warm, rich middle voice in our brass ensemble.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baritones -->
+        <div class="flip-card member-card" data-category="brass" data-instrument="baritone">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Marcus Johnson</h3>
+              <p class="text-sm text-gray-600 font-semibold">Baritone Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Marcus Johnson</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member providing the foundation of our brass sound. 
+                Strong leadership and exceptional musical ability.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tubas -->
+        <div class="flip-card member-card" data-category="brass" data-instrument="tuba">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Samantha Davis</h3>
+              <p class="text-sm text-gray-600 font-semibold">Tuba Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Samantha Davis</h3>
+              <p class="text-sm leading-relaxed">
+                3rd year member anchoring the low brass section. 
+                Provides the powerful bass foundation for our entire ensemble.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Woodwinds Section -->
+  <section class="pb-16 px-6" id="woodwinds-section">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center section-title mb-12">Woodwinds</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="woodwinds-grid">
+        
+        <!-- Flutes -->
+        <div class="flip-card member-card" data-category="woodwinds" data-instrument="flute">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Isabella Garcia</h3>
+              <p class="text-sm text-gray-600 font-semibold">Flute Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Isabella Garcia</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member leading the flute section with grace and precision. 
+                All-State musician with plans to major in music performance.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clarinets -->
+        <div class="flip-card member-card" data-category="woodwinds" data-instrument="clarinet">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Ryan Mitchell</h3>
+              <p class="text-sm text-gray-600 font-semibold">Clarinet Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Ryan Mitchell</h3>
+              <p class="text-sm leading-relaxed">
+                3rd year member with exceptional technical skill. 
+                Leading the clarinet section with musical excellence and dedication.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saxophones -->
+        <div class="flip-card member-card" data-category="woodwinds" data-instrument="saxophone">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Maya Patel</h3>
+              <p class="text-sm text-gray-600 font-semibold">Saxophone Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Maya Patel</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member bringing soul and power to the saxophone section. 
+                Jazz ensemble standout with incredible improvisational skills.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Percussion Section -->
+  <section class="pb-16 px-6" id="percussion-section">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center section-title mb-12">Percussion</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="percussion-grid">
+        
+        <!-- Battery Percussion -->
+        <div class="flip-card member-card" data-category="percussion" data-instrument="battery">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-drum"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Tyler Brooks</h3>
+              <p class="text-sm text-gray-600 font-semibold">Battery Section Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Tyler Brooks</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member leading the battery percussion. 
+                Exceptional rhythm and leadership skills driving the heartbeat of the band.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-drum text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front Ensemble -->
+        <div class="flip-card member-card" data-category="percussion" data-instrument="front-ensemble">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Avery Kim</h3>
+              <p class="text-sm text-gray-600 font-semibold">Front Ensemble Leader</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Avery Kim</h3>
+              <p class="text-sm leading-relaxed">
+                3rd year member leading the front ensemble. 
+                Master of mallet percussion and electronic instruments.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-music text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Color Guard Section -->
+  <section class="pb-16 px-6" id="color-guard-section">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center section-title mb-12">Color Guard</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="color-guard-grid">
+        
+        <div class="flip-card member-card" data-category="color-guard">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-star"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Chloe Anderson</h3>
+              <p class="text-sm text-gray-600 font-semibold">Color Guard Captain</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-crown text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Chloe Anderson</h3>
+              <p class="text-sm leading-relaxed">
+                4th year member and captain of the color guard. 
+                Exceptional talent in dance, flag, and rifle work. 
+                Brings visual artistry to every performance.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-star text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card member-card" data-category="color-guard">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="w-24 h-24 placeholder-image mb-4">
+                <i class="fas fa-star"></i>
+              </div>
+              <h3 class="text-xl font-bold text-blue-900">Sophia Martinez</h3>
+              <p class="text-sm text-gray-600 font-semibold">Color Guard</p>
+              <div class="mt-4 text-yellow-500">
+                <i class="fas fa-star text-2xl"></i>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3 class="text-xl font-bold mb-4">Sophia Martinez</h3>
+              <p class="text-sm leading-relaxed">
+                2nd year member bringing grace and precision to the color guard. 
+                Quick learner with natural performance ability.
+              </p>
+              <div class="mt-4 text-yellow-400">
+                <i class="fas fa-star text-3xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+          <i class="fas fa-music text-blue-900 text-xl"></i>
+        </div>
+        <span class="font-bold text-2xl">Pride of Casa Grande</span>
+      </div>
+      <p class="text-lg mb-2">Casa Grande Union High School Marching Band</p>
+      <p class="text-blue-300 mb-6">Excellence in Music • Pride in Performance • Leadership in Community</p>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-facebook text-2xl"></i>
+        </a>
+        <a href="https://www.instagram.com/pride_of_casagrande/" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="#" class="text-yellow-400 hover:text-yellow-300 transition">
+          <i class="fab fa-youtube text-2xl"></i>
+        </a>
+      </div>
+      <p class="text-sm text-blue-400">© 2025 Pride of Casa Grande. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  <script>
+    // Section filtering functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const sectionButtons = document.querySelectorAll('.section-btn');
+      const memberCards = document.querySelectorAll('.member-card');
+      
+      sectionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const section = this.dataset.section;
+          
+          // Update active button
+          sectionButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filter cards
+          memberCards.forEach(card => {
+            if (section === 'all' || card.dataset.category === section) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          
+          // Animate visible cards
+          setTimeout(() => {
+            const visibleCards = document.querySelectorAll('.member-card:not(.hidden)');
+            visibleCards.forEach((card, index) => {
+              setTimeout(() => {
+                card.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                  card.style.transform = 'scale(1)';
+                }, 200);
+              }, index * 100);
+            });
+          }, 100);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
